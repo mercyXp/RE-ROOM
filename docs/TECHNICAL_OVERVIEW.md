@@ -501,4 +501,19 @@ The technical objective is to produce a working, coherent AR experience that dem
 
 ---
 
+## 18. Source drop (5 December 2026)
+
+The first scripts are in `Lens/Assets/Scripts/`. They have not been run in Lens Studio or on Spectacles. [LENS_STUDIO_SETUP.md](LENS_STUDIO_SETUP.md) is the setup procedure. [IMPLEMENTATION.md](IMPLEMENTATION.md) describes what each script does.
+
+Checked against the current Lens Studio docs, not the legacy 2024 Spectacles pages:
+
+- Interaction Kit 4.0 (`InteractionKit.lspkg`, entry point `IK`). This is the current Spectacles Interaction Kit. The old `SIK` / `SpectaclesInteractionKit.lspkg` name is not used.
+- UI Kit 4.0 (`UIKit.lspkg`). Buttons are the `Button` component. `RectangleButton` is deprecated and is not used.
+- World Query through `require("LensStudio:WorldQueryModule")`, with a hit-test session that starts only while surface placement is armed.
+- Floor versus wall is the hit normal. Experimental surface classification is not enabled.
+
+Preview input is the keyboard map in `ReRoomExperience` plus the mouse interactor that ships inside the InteractionKit prefab. Two-hand rotate and scale are left to InteractableManipulation on device. The Preview keys Q, E, Z, and X cover rotate and scale when only one mouse interactor exists.
+
+---
+
 **RE:ROOM — See the beauty your space could become.**

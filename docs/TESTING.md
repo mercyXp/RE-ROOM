@@ -367,19 +367,21 @@ Use the following status values:
 
 ### Test Results Table
 
+As of 5 December 2026 the scripts exist and have **not** been run. Every row stays **Not Tested**. The steps that correspond to these rows are in [LENS_STUDIO_SETUP.md](LENS_STUDIO_SETUP.md) section 14. Room selection (TC-005 to TC-007) is not in this drop: the only room is the living room, named on the welcome card.
+
 | Test ID | Feature | Status | Notes |
 |---|---|---|---|
-| TC-001 | Project loading | Not Tested | |
-| TC-002 | Welcome experience | Not Tested | |
-| TC-005 | Room selection | Not Tested | |
-| TC-008 | Refresh mode | Not Tested | |
-| TC-009 | Reimagine mode | Not Tested | |
-| TC-010 | Elevate mode | Not Tested | |
-| TC-014 | Sofa asset | Not Tested | |
-| TC-018 | Object placement | Not Tested | |
-| TC-024 | Wall transformation | Not Tested | |
-| TC-034 | Before-and-after | Not Tested | |
-| TC-038 | Makeover summary | Not Tested | |
+| TC-001 | Project loading | Not Tested | No Lens Studio project file in the repo yet. Create one with the setup guide |
+| TC-002 | Welcome experience | Not Tested | Script builds a world-space card. Not seen in Preview |
+| TC-005 | Room selection | Not Tested | Not implemented as its own step. Living room only |
+| TC-008 | Refresh mode | Not Tested | Scripted. Placeholder boxes, not a tested scene |
+| TC-009 | Reimagine mode | Not Tested | Scripted. Placeholder boxes, not a tested scene |
+| TC-010 | Elevate mode | Not Tested | Scripted. Placeholder boxes, not a tested scene |
+| TC-014 | Sofa asset | Not Tested | The sofa is a generated box until a model is imported |
+| TC-018 | Object placement | Not Tested | Space places in front of the camera. P arms a World Query pinch. Neither has been run |
+| TC-024 | Wall transformation | Not Tested | Scripted swatches on a generated panel |
+| TC-034 | Before-and-after | Not Tested | Script hides the virtual-content root. Not run |
+| TC-038 | Makeover summary | Not Tested | Script shows mode, pieces, wall, light, and a non-quote affordability line |
 
 Update this table with actual results. Do not mark a test as passed without performing it.
 
