@@ -12,6 +12,47 @@ Implementation details may be adjusted according to the capabilities and APIs av
 
 ---
 
+## Current source drop (5 December 2026)
+
+The first scripts are in the repository. They have not been opened in Lens Studio and have not been run in Preview or on Spectacles. There is no Lens Studio project file in the repo. [LENS_STUDIO_SETUP.md](LENS_STUDIO_SETUP.md) is the numbered guide for creating that project.
+
+The scripts target Lens Studio 5.25 or newer and the current package names:
+
+| Package | Import prefix | Notes |
+|---|---|---|
+| Interaction Kit 4.0 | `InteractionKit.lspkg` | Current name of the Spectacles Interaction Kit. Entry point is `IK`, not `SIK` |
+| UI Kit 4.0 | `UIKit.lspkg` | Current name of the Spectacles UI Kit. Buttons use `Button`, not `RectangleButton` |
+| World Query | `LensStudio:WorldQueryModule` | Hit-test session for surface placement. Floor versus wall uses the hit normal |
+
+### Files
+
+| File | Role |
+|---|---|
+| `Lens/Assets/Scripts/ReRoomPalette.ts` | Mode copy, palette, placeholder sizes, wall swatches, relative affordability text. Not a component |
+| `Lens/Assets/Scripts/ReRoomMeshFactory.ts` | Builds and tints the box meshes. Not a component |
+| `Lens/Assets/Scripts/ReRoomExperience.ts` | Welcome card, mode swap, wall swatches, lighting mood, before/after, summary, and the Preview keyboard |
+| `Lens/Assets/Scripts/ReRoomSurfacePlacement.ts` | World Query placement when armed, plus Interactable and InteractableManipulation on each piece |
+| `Lens/Assets/Scripts/ReRoomUiMenu.ts` | UI Kit buttons that call the same methods as the keyboard |
+
+### What the scripts do
+
+- **Welcome.** A world-space text card parented to the camera. Pressing 1, 2, or 3 leaves the welcome and selects a mode. There is no separate room picker. The only room is the living room.
+- **Modes.** Refresh, Reimagine, and Elevate each have a root. Selecting a mode enables that root, hides the other two, resets that mode’s layout, and gathers the set in front of the camera. Empty roots get colored boxes. A root that already has children uses those children instead.
+- **Wall.** One shared panel. Each mode has its own swatches, including simple horizontal bands built from boxes. A sideways surface hit moves the panel. This is not wall segmentation.
+- **Placement.** Space, or the Place button, puts the selected piece on an assumed floor in front of the camera (eye height minus Floor Drop Cm). P, or the Aim button, arms one World Query pinch. The arm ignores the pinch that pressed Aim.
+- **Manipulation.** Each piece gets a static box collider, an Interactable (direct and indirect, instant drag), and InteractableManipulation (translate, rotate, scale). Preview rotate and scale are the Q, E, Z, and X keys, because two-hand rotate and scale need two hands.
+- **Lighting.** A point light and the lamp shades cycle Off, Warm, Soft, and Accent. Unlit placeholder materials do not show shading, so the shade color carries the mood. This does not light the physical room.
+- **Before/after.** Hides the virtual-content root. The real camera image remains. The instruction card stays.
+- **Summary.** Lists the mode, piece names, wall swatch, light mood, and a relative affordability line that says it is not a quote. No currency amounts are shown.
+
+### What is still manual
+
+Creating the SPECS project, importing the two packages, adding the InteractionKit prefab, creating the Unlit material, assigning the Camera and Experience inputs, Preview testing, licensed 3D models, and the demo recording. Details and every script input are in [LENS_STUDIO_SETUP.md](LENS_STUDIO_SETUP.md).
+
+The sections below are the original implementation plan. Where they disagree with this section, this section describes the code that is actually in the repository.
+
+---
+
 ## 2. Implementation Objectives
 
 The implementation aims to:
@@ -54,8 +95,14 @@ The implementation should maintain a clear separation between project assets, sc
 
 The following is a proposed organisational structure. Actual Lens Studio-generated folders and files should be preserved.
 
+The scripts that exist today live at `Lens/Assets/Scripts/`, which is the folder to copy into a Lens Studio project. The tree below remains the original proposed layout.
+
 ```text
 RE:ROOM/
+│
+├── Lens/
+│   └── Assets/
+│       └── Scripts/          (actual TypeScript for this drop)
 │
 ├── Assets/
 │   ├── Models/

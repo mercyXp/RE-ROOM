@@ -344,11 +344,11 @@ The project repository includes the Lens Studio project files and the required p
 
 ## 16. Project Status
 
-**Current status:** In Development
+**Current status:** First Lens scripts written. Not opened in Lens Studio. Not tested in Preview or on Spectacles.
 
 **Initial development focus:** Living-room transformation.
 
-The project overview describes the intended vision and scope. Individual features should only be marked as completed once they have been implemented and tested.
+The repository contains TypeScript components under `Lens/Assets/Scripts/` and a setup guide at [LENS_STUDIO_SETUP.md](LENS_STUDIO_SETUP.md). The Lens Studio project itself is created on a computer that can run Lens Studio. Individual features should only be marked as tested once they have been run in Preview.
 
 ---
 

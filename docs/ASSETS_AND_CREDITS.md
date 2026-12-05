@@ -131,21 +131,15 @@ Always verify the specific licence attached to an asset. Licences may differ bet
 
 ## 5. Asset Register
 
-Use this table to record every external asset included in RE:ROOM.
+No external asset files are in the repository as of 5 December 2026. No Asset Library item, Sketchfab model, texture, font, or audio file has been downloaded for RE:ROOM.
+
+The first Preview uses boxes generated at runtime by `Lens/Assets/Scripts/ReRoomMeshFactory.ts`. Those boxes are code, not imported meshes. They are recorded as original work in section 8.
+
+When a real model or texture is added, replace this note with one row per file. Do not leave example rows in the table.
 
 | Asset Name | Category | Creator | Source URL | Licence | Usage |
 |---|---|---|---|---|---|
-| [Asset name] | [Category] | [Creator] | [URL] | [Licence] | [How it is used] |
-
-### Example Entry Format
-
-The following is an illustrative example only. Replace it with the actual details of an asset used in the project.
-
-| Asset Name | Category | Creator | Source URL | Licence | Usage |
-|---|---|---|---|---|---|
-| Example Sofa Model | Furniture | Example Creator | [Asset URL] | [Verified licence] | Living-room furniture preview |
-
-Do not retain illustrative entries in the final asset register.
+| — | — | — | — | — | No external assets included yet |
 
 ---
 
@@ -236,10 +230,10 @@ Use the following register:
 
 | Asset | Creator | Creation Tool | Description |
 |---|---|---|---|
-| RE:ROOM Logo | [Creator] | [Tool] | Project branding |
-| [Asset name] | [Creator] | [Tool] | [Description] |
+| Placeholder furniture, wall panel, stripes, placement marker, and instruction-card backing | RE:ROOM project | `ReRoomMeshFactory.ts` in Lens Studio TypeScript | Colored boxes in centimeters. Warm ivory, charcoal, soft sage, clay, terracotta, wood, indigo, and brass. The wall bands are original geometry, not a copied pattern. Generated when Preview starts if a mode object has no children |
+| RE:ROOM Logo | — | — | Not created yet |
 
-Only identify an asset as original when it was created specifically for this project.
+Only identify an asset as original when it was created specifically for this project. The logo row is a placeholder reminder, not a claim that a logo file exists.
 
 ---
 
@@ -348,10 +342,9 @@ This section should contain the final acknowledgements for all third-party resou
 
 ### Third-Party Resources
 
-Add verified credits here:
+No third-party models, textures, fonts, or audio are included in this drop. Do not add a credit until the file is actually in the project and its licence has been read.
 
-- [Asset name] — [Creator] — [Source] — [Licence]
-- [Asset name] — [Creator] — [Source] — [Licence]
+The setup guide suggests searching the Lens Studio Asset Library for simple furniture later. A suggestion is not a credit. Record the item here after it is imported.
 
 ### Development Tools and Resources
 

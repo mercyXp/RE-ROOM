@@ -172,6 +172,7 @@ The following documents provide additional information about the project.
 | [AR Design](docs/AR_DESIGN.md) | Spatial computing principles and interaction design |
 | [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | Tools, technologies and architecture |
 | [Implementation](docs/IMPLEMENTATION.md) | Technical implementation details |
+| [Lens Studio setup](docs/LENS_STUDIO_SETUP.md) | Numbered steps to create the SPECS project and wire the scripts |
 | [Testing](docs/TESTING.md) | Testing process and results |
 | [Development Log](docs/DEVELOPMENT_LOG.md) | Development progress and milestones |
 | [Assets and Credits](docs/ASSETS_AND_CREDITS.md) | Asset sources and acknowledgements |
@@ -190,9 +191,9 @@ These documents record the planning and design process required by the Learn AR 
 
 ## 🚀 Development Status
 
-**Status:** In Development
+**Status:** First Lens scripts are in the repository. They have not been opened in Lens Studio, and they have not been tested in Preview or on Spectacles.
 
-The initial development focus is a living-room transformation experience.
+The scripts cover a living-room journey: Refresh, Reimagine, and Elevate; placeholder furniture; wall swatches; a virtual lighting mood; before/after; and an illustrative makeover summary. Mercy still creates the SPECS project on her computer, imports Interaction Kit and UI Kit, and wires the script inputs. The numbered steps are in [Lens Studio setup](docs/LENS_STUDIO_SETUP.md).
 
 Future development may expand the experience to additional rooms and introduce more interior design possibilities.
 
